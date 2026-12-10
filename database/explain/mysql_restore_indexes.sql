@@ -1,0 +1,20 @@
+CREATE INDEX idx_products_category ON products (category_id);
+CREATE INDEX idx_products_brand_active_name ON products (brand_id, active, name);
+CREATE INDEX idx_orders_customer_created_order ON orders (customer_id, created_at DESC, order_id);
+CREATE INDEX idx_order_items_product ON order_items (product_id);
+CREATE INDEX idx_inventory_product_quantity ON inventory (product_id, quantity);
+CREATE INDEX idx_inventory_warehouse_quantity_product ON inventory (warehouse_id, quantity, product_id);
+CREATE INDEX idx_order_payments_order_created ON order_payments (order_id, created_at);
+CREATE INDEX idx_order_payments_method_order ON order_payments (payment_method_id, order_id);
+CREATE INDEX idx_warehouses_city_id ON warehouses (city, warehouse_id);
+
+ALTER TABLE categories ADD CONSTRAINT fk_categories_parent FOREIGN KEY (parent_category_id) REFERENCES categories (category_id) ON DELETE SET NULL;
+ALTER TABLE products ADD CONSTRAINT fk_products_brand FOREIGN KEY (brand_id) REFERENCES brands (brand_id) ON DELETE SET NULL;
+ALTER TABLE products ADD CONSTRAINT fk_products_category FOREIGN KEY (category_id) REFERENCES categories (category_id) ON DELETE SET NULL;
+ALTER TABLE inventory ADD CONSTRAINT fk_inventory_warehouse FOREIGN KEY (warehouse_id) REFERENCES warehouses (warehouse_id) ON DELETE CASCADE;
+ALTER TABLE inventory ADD CONSTRAINT fk_inventory_product FOREIGN KEY (product_id) REFERENCES products (product_id) ON DELETE CASCADE;
+ALTER TABLE orders ADD CONSTRAINT fk_orders_customer FOREIGN KEY (customer_id) REFERENCES customers (customer_id) ON DELETE CASCADE;
+ALTER TABLE order_items ADD CONSTRAINT fk_order_items_order FOREIGN KEY (order_id) REFERENCES orders (order_id) ON DELETE CASCADE;
+ALTER TABLE order_items ADD CONSTRAINT fk_order_items_product FOREIGN KEY (product_id) REFERENCES products (product_id);
+ALTER TABLE order_payments ADD CONSTRAINT fk_order_payments_order FOREIGN KEY (order_id) REFERENCES orders (order_id) ON DELETE CASCADE;
+ALTER TABLE order_payments ADD CONSTRAINT fk_order_payments_method FOREIGN KEY (payment_method_id) REFERENCES payment_methods (payment_method_id);

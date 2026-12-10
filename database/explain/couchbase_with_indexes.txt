@@ -1,0 +1,88 @@
+# Indeksy z seedera plus indeksy na id biznesowych (product_id, order_id, brand_id, customer_id, warehouse_id, category_id, payment_method_id).
+# Klucz dokumentu to np. product::1, wiec sam #primary nie obsługuje JOIN po product_id.
+# R2 zwrocil 8334 wiersze, tak jak MySQL. R5 przerwane po 10 minutach (timeout zapytania).
+START brands_name
+success 
+DONE brands_name
+START brands_id
+success 
+DONE brands_id
+START warehouses_city
+success 
+DONE warehouses_city
+START warehouses_id
+success 
+DONE warehouses_id
+START categories_id
+success 
+DONE categories_id
+START payment_code
+success 
+DONE payment_code
+START payment_id
+success 
+DONE payment_id
+START customers_email
+success 
+DONE customers_email
+START customers_id
+success 
+DONE customers_id
+START products_id
+success 
+DONE products_id
+START products_brand
+success 
+DONE products_brand
+START products_category
+success 
+DONE products_category
+START products_active
+success 
+DONE products_active
+START inventory_product
+success 
+DONE inventory_product
+START inventory_qty
+success 
+DONE inventory_qty
+START orders_customer
+success 
+DONE orders_customer
+START orders_id
+success 
+DONE orders_id
+START items_order
+success 
+DONE items_order
+START items_product
+success 
+DONE items_product
+START payments_order
+success 
+DONE payments_order
+START payments_created
+success 
+DONE payments_created
+START payments_method
+success 
+DONE payments_method
+START R1
+DONE R1
+R1 status=success executionTime=386.185469ms resultCount=0 
+START R3
+DONE R3
+R3 status=success executionTime=17.424501ms resultCount=2 
+START R4
+DONE R4
+R4 status=success executionTime=48.501378ms resultCount=1 
+START R6
+DONE R6
+R6 status=success executionTime=193.540473ms resultCount=4 
+START R2
+DONE R2
+R2 status=success executionTime=7m37.415201121s resultCount=8334 
+START R5
+DONE R5
+R5 status=fatal executionTime=10m0.002156018s resultCount=0 Timeout 10m0s exceeded
+FINISHED

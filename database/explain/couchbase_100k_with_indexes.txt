@@ -1,0 +1,85 @@
+START brands_name
+success 
+DONE brands_name
+START brands_id
+success 
+DONE brands_id
+START warehouses_city
+success 
+DONE warehouses_city
+START warehouses_id
+success 
+DONE warehouses_id
+START categories_id
+success 
+DONE categories_id
+START payment_code
+success 
+DONE payment_code
+START payment_id
+success 
+DONE payment_id
+START customers_email
+success 
+DONE customers_email
+START customers_id
+success 
+DONE customers_id
+START products_id
+success 
+DONE products_id
+START products_brand
+success 
+DONE products_brand
+START products_category
+success 
+DONE products_category
+START products_active
+success 
+DONE products_active
+START inventory_product
+success 
+DONE inventory_product
+START inventory_qty
+success 
+DONE inventory_qty
+START orders_customer
+success 
+DONE orders_customer
+START orders_id
+success 
+DONE orders_id
+START items_order
+success 
+DONE items_order
+START items_product
+success 
+DONE items_product
+START payments_order
+success 
+DONE payments_order
+START payments_created
+success 
+DONE payments_created
+START payments_method
+success 
+DONE payments_method
+START R1
+DONE R1
+R1 status=success executionTime=16.919419ms resultCount=0 
+START R3
+DONE R3
+R3 status=success executionTime=8.062524ms resultCount=2 
+START R4
+DONE R4
+R4 status=success executionTime=6.069145ms resultCount=1 
+START R6
+DONE R6
+R6 status=success executionTime=26.239054ms resultCount=4 
+START R2
+DONE R2
+R2 status=success executionTime=2m31.928250631s resultCount=2997 
+START R5
+DONE R5
+R5 status=fatal executionTime=10m0.052966292s resultCount=0 Timeout 10m0s exceeded
+FINISHED

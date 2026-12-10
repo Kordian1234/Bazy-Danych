@@ -1,0 +1,223 @@
+﻿Pager usage is off.
+SET
+===== R1 missing products order 1 =====
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=7528.08..7528.13 rows=1 width=55) (actual time=103.834..103.836 rows=0 loops=1)
+   Group Key: oi.line_no, p.product_id, oi.quantity
+   Filter: (COALESCE(sum(i.quantity), '0'::bigint) < oi.quantity)
+   Rows Removed by Filter: 2
+   Buffers: shared hit=1941 read=1918
+   ->  Sort  (cost=7528.08..7528.08 rows=2 width=51) (actual time=103.824..103.825 rows=2 loops=1)
+         Sort Key: oi.line_no, p.product_id, oi.quantity
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=1941 read=1918
+         ->  Nested Loop Left Join  (cost=1.27..7528.07 rows=2 width=51) (actual time=53.206..103.759 rows=2 loops=1)
+               Buffers: shared hit=1935 read=1918
+               ->  Nested Loop  (cost=0.85..27.10 rows=2 width=47) (actual time=0.080..0.103 rows=2 loops=1)
+                     Buffers: shared hit=15
+                     ->  Index Scan using order_items_pkey on order_items oi  (cost=0.43..10.21 rows=2 width=16) (actual time=0.057..0.063 rows=2 loops=1)
+                           Index Cond: (order_id = 1)
+                           Buffers: shared hit=7
+                     ->  Index Scan using products_pkey on products p  (cost=0.42..8.44 rows=1 width=39) (actual time=0.014..0.015 rows=1 loops=2)
+                           Index Cond: (product_id = oi.product_id)
+                           Buffers: shared hit=8
+               ->  Index Scan using inventory_pkey on inventory i  (cost=0.42..3750.48 rows=1 width=12) (actual time=28.234..51.822 rows=1 loops=2)
+                     Index Cond: (product_id = p.product_id)
+                     Buffers: shared hit=1920 read=1918
+ Planning:
+   Buffers: shared hit=219 read=3
+ Planning Time: 3.925 ms
+ Execution Time: 104.141 ms
+(26 rows)
+
+===== R2 available Samsung in Krakow =====
+                                                                           QUERY PLAN                                                                            
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Unique  (cost=8396.20..8396.24 rows=2 width=48) (actual time=381.433..383.821 rows=8334 loops=1)
+   Buffers: shared hit=497641 read=6156 written=2000
+   ->  Sort  (cost=8396.20..8396.21 rows=2 width=48) (actual time=381.390..381.997 rows=8334 loops=1)
+         Sort Key: p.name, p.product_id, p.stock_keeping_unit, p.base_price_cents, p.currency, p.active
+         Sort Method: quicksort  Memory: 1166kB
+         Buffers: shared hit=497641 read=6156 written=2000
+         ->  Gather  (cost=1028.78..8396.19 rows=2 width=48) (actual time=41.338..368.418 rows=8334 loops=1)
+               Workers Planned: 2
+               Workers Launched: 2
+               Buffers: shared hit=497630 read=6156 written=2000
+               ->  Hash Join  (cost=28.78..7395.99 rows=1 width=48) (actual time=32.003..359.384 rows=2778 loops=3)
+                     Hash Cond: (p.brand_id = b.brand_id)
+                     Buffers: shared hit=497630 read=6156 written=2000
+                     ->  Nested Loop  (cost=20.60..7385.10 rows=1029 width=56) (actual time=31.393..353.695 rows=41667 loops=3)
+                           Buffers: shared hit=497528 read=6154 written=2000
+                           ->  Hash Join  (cost=20.18..6851.02 rows=1029 width=8) (actual time=30.913..84.429 rows=41667 loops=3)
+                                 Hash Cond: (i.warehouse_id = w.warehouse_id)
+                                 Buffers: shared hit=2509 read=1171 written=237
+                                 ->  Parallel Seq Scan on inventory i  (cost=0.00..6281.17 rows=208312 width=16) (actual time=0.010..65.200 rows=166667 loops=3)
+                                       Filter: (quantity > 0)
+                                       Buffers: shared hit=2507 read=1170 written=237
+                                 ->  Hash  (cost=20.12..20.12 rows=4 width=8) (actual time=0.131..0.131 rows=1 loops=3)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                       Buffers: shared hit=2 read=1
+                                       ->  Seq Scan on warehouses w  (cost=0.00..20.12 rows=4 width=8) (actual time=0.122..0.123 rows=1 loops=3)
+                                             Filter: (city = 'Kraków'::text)
+                                             Rows Removed by Filter: 3
+                                             Buffers: shared hit=2 read=1
+                           ->  Index Scan using products_pkey on products p  (cost=0.42..0.52 rows=1 width=56) (actual time=0.006..0.006 rows=1 loops=125000)
+                                 Index Cond: (product_id = i.product_id)
+                                 Filter: active
+                                 Buffers: shared hit=495019 read=4983 written=1763
+                     ->  Hash  (cost=8.17..8.17 rows=1 width=8) (actual time=0.172..0.172 rows=1 loops=3)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=6 read=2
+                           ->  Index Scan using brands_name_key on brands b  (cost=0.15..8.17 rows=1 width=8) (actual time=0.134..0.136 rows=1 loops=3)
+                                 Index Cond: (name = 'Samsung'::text)
+                                 Buffers: shared hit=6 read=2
+ Planning:
+   Buffers: shared hit=121 read=6 dirtied=2
+ Planning Time: 3.559 ms
+ Execution Time: 384.799 ms
+(42 rows)
+
+===== R3 cart order 1 =====
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=0.85..27.10 rows=2 width=55) (actual time=0.038..0.042 rows=2 loops=1)
+   Buffers: shared hit=12
+   ->  Index Scan using order_items_pkey on order_items oi  (cost=0.43..10.21 rows=2 width=20) (actual time=0.022..0.023 rows=2 loops=1)
+         Index Cond: (order_id = 1)
+         Buffers: shared hit=4
+   ->  Index Scan using products_pkey on products p  (cost=0.42..8.44 rows=1 width=39) (actual time=0.007..0.007 rows=1 loops=2)
+         Index Cond: (product_id = oi.product_id)
+         Buffers: shared hit=8
+ Planning:
+   Buffers: shared hit=11
+ Planning Time: 0.252 ms
+ Execution Time: 0.073 ms
+(12 rows)
+
+===== R4 availability product 1 =====
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=1000.42..7289.73 rows=1 width=48) (actual time=15.543..20.571 rows=1 loops=1)
+   Group Key: p.product_id
+   Buffers: shared hit=3681
+   ->  Nested Loop Left Join  (cost=1000.42..7289.72 rows=1 width=44) (actual time=6.438..20.562 rows=1 loops=1)
+         Join Filter: (i.product_id = p.product_id)
+         Buffers: shared hit=3681
+         ->  Index Scan using products_pkey on products p  (cost=0.42..8.44 rows=1 width=40) (actual time=0.016..0.020 rows=1 loops=1)
+               Index Cond: (product_id = 1)
+               Buffers: shared hit=4
+         ->  Gather  (cost=1000.00..7281.27 rows=1 width=12) (actual time=6.419..20.537 rows=1 loops=1)
+               Workers Planned: 2
+               Workers Launched: 2
+               Buffers: shared hit=3677
+               ->  Parallel Seq Scan on inventory i  (cost=0.00..6281.17 rows=1 width=12) (actual time=8.717..11.683 rows=0 loops=3)
+                     Filter: (product_id = 1)
+                     Rows Removed by Filter: 166666
+                     Buffers: shared hit=3677
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.196 ms
+ Execution Time: 20.633 ms
+(21 rows)
+
+===== R5 emails BLIK =====
+                                                                                         QUERY PLAN                                                                                          
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Unique  (cost=37875.54..37885.93 rows=2078 width=23) (actual time=4346.022..4528.183 rows=200000 loops=1)
+   Buffers: shared hit=3134249 read=90823 written=2854, temp read=2236 written=3296
+   ->  Sort  (cost=37875.54..37880.73 rows=2078 width=23) (actual time=4346.020..4476.988 rows=336880 loops=1)
+         Sort Key: c.email
+         Sort Method: external merge  Disk: 11200kB
+         Buffers: shared hit=3134249 read=90823 written=2854, temp read=2236 written=3296
+         ->  Gather  (cost=37542.84..37761.03 rows=2078 width=23) (actual time=3850.568..3906.170 rows=336880 loops=1)
+               Workers Planned: 2
+               Workers Launched: 2
+               Buffers: shared hit=3134249 read=90823 written=2854, temp read=836 written=1889
+               ->  HashAggregate  (cost=36542.84..36553.23 rows=1039 width=23) (actual time=3845.739..3880.531 rows=112293 loops=3)
+                     Group Key: c.email
+                     Batches: 5  Memory Usage: 8241kB  Disk Usage: 3416kB
+                     Buffers: shared hit=3134249 read=90823 written=2854, temp read=836 written=1889
+                     Worker 0:  Batches: 5  Memory Usage: 8241kB  Disk Usage: 3448kB
+                     Worker 1:  Batches: 5  Memory Usage: 8241kB  Disk Usage: 3424kB
+                     ->  Nested Loop  (cost=9.03..36540.24 rows=1039 width=23) (actual time=19.173..3567.847 rows=133333 loops=3)
+                           Buffers: shared hit=3134249 read=90823 written=2854
+                           ->  Nested Loop  (cost=8.61..36044.64 rows=1039 width=8) (actual time=18.633..2263.510 rows=133333 loops=3)
+                                 Buffers: shared hit=1568697 read=56373 written=1384
+                                 ->  Hash Join  (cost=8.18..35516.94 rows=1039 width=8) (actual time=4.818..813.836 rows=133333 loops=3)
+                                       Hash Cond: (op.payment_method_id = pm.payment_method_id)
+                                       Buffers: shared hit=66 read=25002 written=13
+                                       ->  Parallel Seq Scan on order_payments op  (cost=0.00..33314.62 rows=831462 width=16) (actual time=4.446..727.560 rows=666667 loops=3)
+                                             Buffers: shared read=25000 written=13
+                                       ->  Hash  (cost=8.17..8.17 rows=1 width=8) (actual time=0.145..0.147 rows=1 loops=3)
+                                             Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                             Buffers: shared hit=6 read=2
+                                             ->  Index Scan using payment_methods_code_key on payment_methods pm  (cost=0.15..8.17 rows=1 width=8) (actual time=0.131..0.132 rows=1 loops=3)
+                                                   Index Cond: (code = 'BLIK'::text)
+                                                   Buffers: shared hit=6 read=2
+                                 ->  Index Scan using orders_pkey on orders o  (cost=0.43..0.51 rows=1 width=16) (actual time=0.010..0.010 rows=1 loops=400000)
+                                       Index Cond: (order_id = op.order_id)
+                                       Buffers: shared hit=1568631 read=31371 written=1371
+                           ->  Index Scan using customers_pkey on customers c  (cost=0.42..0.48 rows=1 width=31) (actual time=0.009..0.009 rows=1 loops=400000)
+                                 Index Cond: (customer_id = o.customer_id)
+                                 Buffers: shared hit=1565552 read=34450 written=1470
+ Planning:
+   Buffers: shared hit=131 read=18 dirtied=2
+ Planning Time: 9.978 ms
+ Execution Time: 4538.971 ms
+(41 rows)
+
+===== R6 order details customer 1 =====
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=87509.01..87509.02 rows=4 width=246) (actual time=401.139..401.304 rows=4 loops=1)
+   Sort Key: o.created_at DESC, oi.line_no, op.created_at
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=6440 read=44495
+   ->  Nested Loop Left Join  (cost=37293.01..87508.97 rows=4 width=246) (actual time=71.742..400.873 rows=4 loops=1)
+         Buffers: shared hit=6438 read=44494
+         ->  Nested Loop Left Join  (cost=37292.86..87508.29 rows=4 width=222) (actual time=71.422..400.543 rows=4 loops=1)
+               Buffers: shared hit=6432 read=44492
+               ->  Nested Loop  (cost=37292.71..87507.61 rows=4 width=198) (actual time=71.396..400.508 rows=4 loops=1)
+                     Buffers: shared hit=6426 read=44490
+                     ->  Nested Loop  (cost=37292.28..87505.81 rows=4 width=159) (actual time=71.347..400.434 rows=4 loops=1)
+                           Buffers: shared hit=6411 read=44489
+                           ->  Nested Loop Left Join  (cost=37291.85..87485.34 rows=2 width=139) (actual time=70.575..398.234 rows=2 loops=1)
+                                 Buffers: shared hit=6407 read=44485
+                                 ->  Hash Right Join  (cost=37291.70..87485.00 rows=2 width=83) (actual time=70.519..398.161 rows=2 loops=1)
+                                       Hash Cond: (op.order_id = o.order_id)
+                                       Buffers: shared hit=6405 read=44483
+                                       ->  Seq Scan on order_payments op  (cost=0.00..44955.08 rows=1995508 width=60) (actual time=0.057..158.244 rows=2000000 loops=1)
+                                             Buffers: shared hit=81 read=24919
+                                       ->  Hash  (cost=37291.68..37291.68 rows=2 width=31) (actual time=70.425..70.585 rows=2 loops=1)
+                                             Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                             Buffers: shared hit=6324 read=19564
+                                             ->  Gather  (cost=1000.00..37291.68 rows=2 width=31) (actual time=0.424..70.564 rows=2 loops=1)
+                                                   Workers Planned: 2
+                                                   Workers Launched: 2
+                                                   Buffers: shared hit=6324 read=19564
+                                                   ->  Parallel Seq Scan on orders o  (cost=0.00..36291.48 rows=1 width=31) (actual time=31.730..54.996 rows=1 loops=3)
+                                                         Filter: (customer_id = 1)
+                                                         Rows Removed by Filter: 666666
+                                                         Buffers: shared hit=6324 read=19564
+                                 ->  Index Scan using payment_methods_pkey on payment_methods pm  (cost=0.15..0.17 rows=1 width=72) (actual time=0.029..0.029 rows=1 loops=2)
+                                       Index Cond: (payment_method_id = op.payment_method_id)
+                                       Buffers: shared hit=2 read=2
+                           ->  Index Scan using order_items_pkey on order_items oi  (cost=0.43..10.21 rows=2 width=28) (actual time=1.093..1.095 rows=2 loops=2)
+                                 Index Cond: (order_id = o.order_id)
+                                 Buffers: shared hit=4 read=4
+                     ->  Index Scan using products_pkey on products pr  (cost=0.42..0.45 rows=1 width=55) (actual time=0.013..0.013 rows=1 loops=4)
+                           Index Cond: (product_id = oi.product_id)
+                           Buffers: shared hit=15 read=1
+               ->  Index Scan using brands_pkey on brands b  (cost=0.15..0.17 rows=1 width=40) (actual time=0.007..0.007 rows=1 loops=4)
+                     Index Cond: (brand_id = pr.brand_id)
+                     Buffers: shared hit=6 read=2
+         ->  Index Scan using categories_pkey on categories c  (cost=0.15..0.17 rows=1 width=40) (actual time=0.080..0.080 rows=1 loops=4)
+               Index Cond: (category_id = pr.category_id)
+               Buffers: shared hit=6 read=2
+ Planning:
+   Buffers: shared hit=127 read=36 dirtied=1
+ Planning Time: 11.920 ms
+ Execution Time: 401.546 ms
+(49 rows)
+

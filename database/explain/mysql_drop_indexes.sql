@@ -1,0 +1,20 @@
+ALTER TABLE categories DROP FOREIGN KEY fk_categories_parent;
+ALTER TABLE products DROP FOREIGN KEY fk_products_brand;
+ALTER TABLE products DROP FOREIGN KEY fk_products_category;
+ALTER TABLE inventory DROP FOREIGN KEY fk_inventory_warehouse;
+ALTER TABLE inventory DROP FOREIGN KEY fk_inventory_product;
+ALTER TABLE orders DROP FOREIGN KEY fk_orders_customer;
+ALTER TABLE order_items DROP FOREIGN KEY fk_order_items_order;
+ALTER TABLE order_items DROP FOREIGN KEY fk_order_items_product;
+ALTER TABLE order_payments DROP FOREIGN KEY fk_order_payments_order;
+ALTER TABLE order_payments DROP FOREIGN KEY fk_order_payments_method;
+
+DROP INDEX idx_products_category ON products;
+DROP INDEX idx_products_brand_active_name ON products;
+DROP INDEX idx_orders_customer_created_order ON orders;
+DROP INDEX idx_order_items_product ON order_items;
+DROP INDEX idx_inventory_product_quantity ON inventory;
+DROP INDEX idx_inventory_warehouse_quantity_product ON inventory;
+DROP INDEX idx_order_payments_order_created ON order_payments;
+DROP INDEX idx_order_payments_method_order ON order_payments;
+DROP INDEX idx_warehouses_city_id ON warehouses;

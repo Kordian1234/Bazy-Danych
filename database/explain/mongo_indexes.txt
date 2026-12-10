@@ -1,0 +1,43 @@
+START idx_customers_customer_id
+DONE idx_customers_customer_id ms=2020
+START idx_customers_email
+DONE idx_customers_email ms=1975
+START idx_brands_brand_id
+DONE idx_brands_brand_id ms=31
+START idx_brands_name
+DONE idx_brands_name ms=22
+START idx_categories_category_id
+DONE idx_categories_category_id ms=30
+START idx_warehouses_warehouse_id
+DONE idx_warehouses_warehouse_id ms=29
+START idx_warehouses_city
+DONE idx_warehouses_city ms=21
+START idx_products_product_id
+DONE idx_products_product_id ms=960
+START idx_products_brand_active
+DONE idx_products_brand_active ms=1152
+START idx_products_category
+DONE idx_products_category ms=987
+START idx_inventory_warehouse_product
+DONE idx_inventory_warehouse_product ms=1048
+START idx_inventory_product_quantity
+DONE idx_inventory_product_quantity ms=1001
+START idx_orders_order_id
+DONE idx_orders_order_id ms=3745
+START idx_orders_customer_created
+DONE idx_orders_customer_created ms=4263
+START idx_order_items_order_line
+DONE idx_order_items_order_line ms=7942
+START idx_order_items_product
+DONE idx_order_items_product ms=7780
+START idx_order_payments_order_payment_id
+DONE idx_order_payments_order_payment_id ms=3708
+START idx_order_payments_order_created
+DONE idx_order_payments_order_created ms=4912
+START idx_order_payments_method_order
+DONE idx_order_payments_method_order ms=5547
+START idx_payment_methods_payment_method_id
+DONE idx_payment_methods_payment_method_id ms=240
+START idx_payment_methods_code
+DONE idx_payment_methods_code ms=316
+FINISHED

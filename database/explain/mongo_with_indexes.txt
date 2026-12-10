@@ -1,0 +1,36 @@
+# Z indeksami z MongoDatabaseSeeder (pelna lista czasow budowy: mongo_indexes.txt).
+# executionTimeMillis / wallMs to czas calego explain("executionStats"), czyli caly pipeline.
+# Dla R2 i R5 pierwsza linia stage=COLLSCAN to tylko etap startowy: zapytanie i tak skanuje produkty aktywne albo wszystkie platnosci, bo filtr (Samsung / BLIK) jest dopiero po $lookup.
+# nReturned przy tym COLLSCAN to liczba dokumentow tego etapu, nie koncowy wynik.
+START R1 missing products order 1
+DONE R1 missing products order 1 wallMs=23
+  executionTimeMillis=8 nReturned=2 docsExamined=2 keysExamined=2
+  stage=PROJECTION_SIMPLE estimateMs=0 nReturned=2
+  stage=FETCH estimateMs=0 nReturned=2
+START R3 cart order 1
+DONE R3 cart order 1 wallMs=6
+  executionTimeMillis=0 nReturned=2 docsExamined=2 keysExamined=2
+  stage=PROJECTION_SIMPLE estimateMs=0 nReturned=2
+  stage=FETCH estimateMs=0 nReturned=2
+START R4 availability product 1
+DONE R4 availability product 1 wallMs=5
+  executionTimeMillis=0 nReturned=1 docsExamined=1 keysExamined=1
+  stage=PROJECTION_SIMPLE estimateMs=0 nReturned=1
+  stage=FETCH estimateMs=0 nReturned=1
+START R6 customer 1 order details
+DONE R6 customer 1 order details wallMs=13
+  stage=IXSCAN index=idx_orders_customer_created nReturned=undefined
+  executionTimeMillis=7 nReturned=2 docsExamined=2 keysExamined=2
+  stage=FETCH estimateMs=0 nReturned=2
+  stage=IXSCAN index=idx_orders_customer_created estimateMs=0 nReturned=2
+START R2 Samsung Krakow
+DONE R2 Samsung Krakow wallMs=48926
+  executionTimeMillis=48919 nReturned=500000 docsExamined=500000 keysExamined=0
+  stage=PROJECTION_SIMPLE estimateMs=61 nReturned=500000
+  stage=COLLSCAN estimateMs=41 nReturned=500000
+START R5 BLIK distinct emails
+DONE R5 BLIK distinct emails wallMs=253884
+  executionTimeMillis=253894 nReturned=2000000 docsExamined=2000000 keysExamined=0
+  stage=PROJECTION_SIMPLE estimateMs=130 nReturned=2000000
+  stage=COLLSCAN estimateMs=79 nReturned=2000000
+FINISHED

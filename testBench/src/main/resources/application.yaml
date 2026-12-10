@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: performanceTesting
+  threads:
+    virtual:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  docker:
+    compose:
+      enabled: false
+server:
+  tomcat:
+    threads:
+      max: 10000
+      min-spare: 100
+    max-connections: 20000
+    accept-count: 1000
+debug: false
+app:
+  database:
+    # Dostępne: postgres | mysql | mongo | couchbase
+    type: postgres
+    postgres:
+      url: jdbc:postgresql://localhost:5432/performance_test
+      username: postgres
+      password: password
+      driver-class-name: org.postgresql.Driver
+      indexes: true
+    mysql:
+      url: jdbc:mysql://localhost:3307/performance_test?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC&rewriteBatchedStatements=true&cachePrepStmts=true&prepStmtCacheSize=250&prepStmtCacheSqlLimit=2048&useServerPrepStmts=true&allowLoadLocalInfile=true&allowLoadLocalInfileInPath=C:/Users/123/Desktop/BazyDanych&maxAllowedPacket=268435456
+      username: app
+      password: password
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      indexes: true
+    mongo:
+      uri: mongodb://localhost:27017
+      database: performance_test
+      indexes: true
+    couchbase:
+      connection-string: couchbase://localhost
+      username: Administrator
+      password: password
+      bucket: perf_bucket
+      scope: shop_100k
+      indexes: false
+  seed:
+    # true kasuje baze aktualnego silnika i laduje CSV od nowa.
+    enabled: false
+    dataset: "100_000"
+    # Wzgledem katalogu testBench (spring-boot:run). Pliki: database/seed/1_000_000
+    location: file:../database/seed
+    batch-size: 10000
+    reset-before-load: true

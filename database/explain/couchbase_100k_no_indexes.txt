@@ -1,0 +1,105 @@
+PRIMARY INDEXES
+START primary brands
+"status": "success"
+DONE primary brands
+START primary categories
+"status": "success"
+DONE primary categories
+START primary payment_methods
+"status": "success"
+DONE primary payment_methods
+START primary warehouses
+"status": "success"
+DONE primary warehouses
+START primary customers
+"status": "success"
+DONE primary customers
+START primary products
+"status": "success"
+DONE primary products
+START primary inventory
+"status": "success"
+DONE primary inventory
+START primary orders
+"status": "success"
+DONE primary orders
+START primary order_payments
+"status": "success"
+DONE primary order_payments
+START primary order_items
+"status": "success"
+DONE primary order_items
+START R1
+DONE R1
+"index":"#primary"
+"index":"#primary"
+"index":"#primary"
+"status": "success"
+"status": "fatal"
+"metrics": {"elapsedTime": "4.314369169s"
+"executionTime": "4.314271363s"
+"resultCount": 0
+"resultSize": 0
+START R3
+DONE R3
+"index":"#primary"
+"index":"#primary"
+"status": "success"
+"status": "fatal"
+"metrics": {"elapsedTime": "4.720995762s"
+"executionTime": "4.720902056s"
+"resultCount": 0
+"resultSize": 0
+START R4
+DONE R4
+"index":"#primary"
+"index":"#primary"
+"status": "success"
+"status": "fatal"
+"metrics": {"elapsedTime": "3.059504875s"
+"executionTime": "3.059375164s"
+"resultCount": 0
+"resultSize": 0
+START R6
+DONE R6
+"index":"#primary"
+"status"
+"index":"#primary"
+"index":"#primary"
+"index":"#primary"
+"index":"#primary"
+"index":"#primary"
+"status"]
+"index":"#primary"
+"status": "success"
+"status":"json"
+"status": "fatal"
+"metrics": {"elapsedTime": "66.342508ms"
+"executionTime": "66.256501ms"
+"resultCount": 0
+"resultSize": 0
+START R2
+DONE R2
+"index":"#primary"
+"index":"#primary"
+"index":"#primary"
+"index":"#primary"
+"status": "success"
+"status": "fatal"
+"metrics": {"elapsedTime": "91.162256ms"
+"executionTime": "91.061147ms"
+"resultCount": 0
+"resultSize": 0
+START R5
+DONE R5
+"index":"#primary"
+"index":"#primary"
+"index":"#primary"
+"index":"#primary"
+"status": "success"
+"status": "fatal"
+"metrics": {"elapsedTime": "57.806635ms"
+"executionTime": "57.724927ms"
+"resultCount": 0
+"resultSize": 0
+FINISHED

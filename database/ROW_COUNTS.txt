@@ -1,0 +1,12 @@
+Nazwa zestawu jest po liczbie klientow.
+Slowniki (brands 30, categories 30, payment_methods 5, warehouses 4) sa w kazdym zestawie w calosci.
+
+Zestaw        customers   products   inventory   orders   order_payments   order_items
+100_000         100 000    179 639     179 639    200 000      200 000         400 000
+500_000         500 000    500 000     500 000  1 000 000    1 000 000       2 000 000
+1_000_000     1 000 000    500 000     500 000  2 000 000    2 000 000       4 000 000
+
+1_000_000 jest zaladowany do PostgreSQL (localhost:5432, baza performance_test, schemat shop).
+Import JDBC, bez indeksow pod odczyt, trwal okolo 40 minut.
+Mniejsze zestawy powstaly przez database/make_subsets.py: klienci o id <= limit i ich zamowienia.
+Przy 500_000 klientach pozycje zamowien i tak dotykaja calego katalogu produktow.
